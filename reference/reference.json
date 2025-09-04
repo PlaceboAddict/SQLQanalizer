@@ -1,0 +1,157 @@
+{
+  "query": "SELECT o.order_id, c.name, p.product_name, oi.quantity, o.order_date FROM orders o JOIN customers c ON o.customer_id = c.customer_id JOIN order_items oi ON o.order_id = oi.order_id JOIN products p ON oi.product_id = p.product_id WHERE c.country = 'USA' AND o.order_date >= '2023-01-01' ORDER BY o.order_date DESC",
+  "plan": {
+    "node_type": "Sort",
+    "plan_rows": 1250,
+    "plan_width": 92,
+    "actual_rows": 1248,
+    "actual_time": 15.742,
+    "total_cost": 456.23,
+    "startup_cost": 234.56,
+    "sort_key": ["o.order_date DESC"],
+    "sort_method": "quicksort",
+    "sort_space_used": 1024,
+    "plans": [
+      {
+        "node_type": "Hash Join",
+        "plan_rows": 1250,
+        "plan_width": 92,
+        "actual_rows": 1248,
+        "actual_time": 8.123,
+        "total_cost": 345.67,
+        "startup_cost": 123.45,
+        "hash_condition": "(o.customer_id = c.customer_id)",
+        "join_type": "INNER",
+        "plans": [
+          {
+            "node_type": "Hash Join",
+            "plan_rows": 2500,
+            "plan_width": 68,
+            "actual_rows": 2498,
+            "actual_time": 4.567,
+            "total_cost": 234.56,
+            "startup_cost": 89.12,
+            "hash_condition": "(oi.order_id = o.order_id)",
+            "join_type": "INNER",
+            "plans": [
+              {
+                "node_type": "Seq Scan",
+                "parent_relationship": "Outer",
+                "relation_name": "orders",
+                "alias": "o",
+                "plan_rows": 10000,
+                "plan_width": 24,
+                "actual_rows": 10000,
+                "actual_time": 1.234,
+                "total_cost": 145.67,
+                "startup_cost": 0.00,
+                "filter": "(order_date >= '2023-01-01'::date)"
+              },
+              {
+                "node_type": "Hash",
+                "parent_relationship": "Inner",
+                "plan_rows": 50000,
+                "plan_width": 12,
+                "actual_rows": 50000,
+                "actual_time": 2.345,
+                "total_cost": 789.01,
+                "startup_cost": 789.01,
+                "plans": [
+                  {
+                    "node_type": "Seq Scan",
+                    "relation_name": "order_items",
+                    "alias": "oi",
+                    "plan_rows": 50000,
+                    "plan_width": 12,
+                    "actual_rows": 50000,
+                    "actual_time": 1.123,
+                    "total_cost": 678.90,
+                    "startup_cost": 0.00
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_type": "Hash",
+            "parent_relationship": "Inner",
+            "plan_rows": 500,
+            "plan_width": 36,
+            "actual_rows": 498,
+            "actual_time": 0.456,
+            "total_cost": 12.34,
+            "startup_cost": 12.34,
+            "plans": [
+              {
+                "node_type": "Index Scan",
+                "relation_name": "customers",
+                "alias": "c",
+                "plan_rows": 500,
+                "plan_width": 36,
+                "actual_rows": 498,
+                "actual_time": 0.234,
+                "total_cost": 10.12,
+                "startup_cost": 0.12,
+                "index_name": "idx_customers_country",
+                "index_condition": "(country = 'USA'::text)",
+                "filter": "(country = 'USA'::text)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "node_type": "Nested Loop",
+        "parent_relationship": "SubPlan",
+        "plan_rows": 1,
+        "plan_width": 64,
+        "actual_rows": 1,
+        "actual_time": 0.012,
+        "total_cost": 8.15,
+        "startup_cost": 0.15,
+        "join_type": "INNER",
+        "plans": [
+          {
+            "node_type": "Materialize",
+            "plan_rows": 1,
+            "plan_width": 4,
+            "actual_rows": 1,
+            "actual_time": 0.003,
+            "total_cost": 2.34,
+            "startup_cost": 0.34,
+            "plans": [
+              {
+                "node_type": "Index Only Scan",
+                "relation_name": "products",
+                "alias": "p",
+                "plan_rows": 1,
+                "plan_width": 4,
+                "actual_rows": 1,
+                "actual_time": 0.002,
+                "total_cost": 1.23,
+                "startup_cost": 0.23,
+                "index_name": "pk_products",
+                "index_condition": "(product_id = oi.product_id)"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "statistics": {
+    "execution_time": 16.245,
+    "planning_time": 1.234,
+    "shared_hit_blocks": 456,
+    "shared_read_blocks": 123,
+    "temp_write_blocks": 45,
+    "temp_read_blocks": 23
+  },
+  "settings": {
+    "work_mem": "4MB",
+    "shared_buffers": "128MB",
+    "effective_cache_size": "4GB",
+    "random_page_cost": 1.1,
+    "seq_page_cost": 1.0
+  }
+}
