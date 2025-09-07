@@ -43,7 +43,7 @@
                 "plan_width": 24,
                 "actual_rows": 10000,
                 "actual_time": 1.234,
-                "total_cost": 145.67,
+                "total_cost": 1450.67,
                 "startup_cost": 0.00,
                 "filter": "(order_date >= '2023-01-01'::date)"
               },

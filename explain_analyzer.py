@@ -2,6 +2,7 @@ import json
 from typing import Dict, Any, List
 from issue_types import AnalysisIssue
 from node_analyzers import get_all_analyzers
+from magic_strings import *
 
 
 class ExplainAnalyzer:
@@ -16,7 +17,7 @@ class ExplainAnalyzer:
         try:
             with open(self.json_file_path, 'r', encoding='utf-8') as file:
                 data = json.load(file)
-                self.plan_data = data.get('Plan', data)
+                self.plan_data = data.get(JSON_PLAN, data)
                 return True
         except Exception as e:
             print(f"Ошибка при чтении файла: {e}")
@@ -34,8 +35,8 @@ class ExplainAnalyzer:
                 self.issues.extend(issues)
 
         # Рекурсивный анализ дочерних узлов
-        if 'Plans' in node:
-            for child in node['Plans']:
+        if PLAN_PLANS in node:
+            for child in node[PLAN_PLANS]:
                 self.analyze_plan(child, level + 1)
 
     def generate_recommendations(self) -> List[str]:

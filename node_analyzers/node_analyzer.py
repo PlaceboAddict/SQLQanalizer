@@ -1,6 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Dict, Any, List
 from issue_types import AnalysisIssue
+from magic_strings import *
 
 
 class NodeAnalyzer(ABC):
@@ -11,7 +12,7 @@ class NodeAnalyzer(ABC):
 
     def should_analyze(self, node: Dict[str, Any]) -> bool:
         """Проверяет, должен ли этот анализатор обрабатывать данный узел"""
-        return node.get('Node Type') == self.node_type
+        return node.get(PLAN_NODE_TYPE) == self.node_type
 
     @property
     @abstractmethod
